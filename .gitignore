@@ -1,0 +1,13 @@
+# 외부 저장소 클론 (revfactory/harness)
+harness/
+
+# 대용량 중간 산출물 (약 4GB)
+product/_workspace/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS / 편집기
+.DS_Store
+Thumbs.db

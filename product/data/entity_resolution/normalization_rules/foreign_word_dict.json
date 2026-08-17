@@ -1,0 +1,437 @@
+{
+  "version": "1.5.0",
+  "entries": [
+    {
+      "canonical": "ICE",
+      "variants": [
+        "아이스",
+        "ice",
+        "iced",
+        "only ice",
+        "onlyice",
+        "아이스드"
+      ],
+      "attribute_type": "온도",
+      "notes": "데이터 확인: '아메리카노ICE', '(Ice)카페라떼', '그린티라떼 (ice)', '딸기라떼(Only Ice)'. 괄호 안 'Only Ice'는 온도 강제 표기이므로 온도 속성으로 추출하고 'only'는 버린다. 예외(ontology-builder 합의): '아이스크림'·'아이스티'의 '아이스'는 온도가 아니다 — 데이터 전수 확인 결과 두 낱말은 항상 붙여쓴 단일 토큰('아이스크림 카페라떼', '아이스티', '소프트아이스크림')이고 띄어쓴 '아이스 크림'/'아이스 티'는 0건이므로, 토큰 완전일치만 적용하면 오분리가 발생하지 않는다. 부분 문자열 치환은 금지 — '아이스크림 카페라떼'에서 '아이스'를 떼면 실존 메뉴 '크림 라떼'와 과병합된다."
+    },
+    {
+      "canonical": "HOT",
+      "variants": [
+        "핫",
+        "hot",
+        "only hot",
+        "onlyhot",
+        "따뜻한",
+        "뜨거운"
+      ],
+      "attribute_type": "온도",
+      "notes": "데이터 확인: '아메리카노 HOT', '(hot)아메리카노', '뱅쇼(only hot)', 'ICE&HOT_동일가격'. 주의: '핫도그/핫불고기/핫치킨'은 품목명 일부이므로 토큰 단위 매칭만 적용. 업종 조건부 규칙(ontology-builder 확인 요청): 이 항목의 온도 해석은 카페·커피·음료 업종에서만 유효하다. 치킨/피자 업종의 '(핫) 후라이드', '(핫) 순살', '(핫) 닭다리', '베트남핫스파이스 치킨', '핫불고기 피자'의 '핫'은 온도가 아니라 매운 양념을 뜻하므로 온도로 추출하지 말고 base_name에 남긴다 — ontology-builder의 '불/매운은 별개 상품' 원칙과 동일하게 처리."
+    },
+    {
+      "canonical": "소",
+      "variants": [
+        "S",
+        "small",
+        "스몰",
+        "小",
+        "미니",
+        "mini"
+      ],
+      "attribute_type": "사이즈",
+      "notes": "데이터 확인: '유린기 (소)', '깐풍기(소)', '小 라멘', '미니족(소)'. 주의: '미니족발'처럼 미니가 상품명에 굳은 경우가 있어 ontology-builder 확인 필요."
+    },
+    {
+      "canonical": "중",
+      "variants": [
+        "M",
+        "medium",
+        "미디움",
+        "미들",
+        "中",
+        "R",
+        "regular",
+        "레귤러"
+      ],
+      "attribute_type": "사이즈",
+      "notes": "데이터 확인: '치즈피자 M', '미르 탕수육 (중)', '(R)아이스 아메리카노'. 피자 M/커피 R/중식 중을 하나의 사이즈 축으로 묶었다 — 업종별 절대 크기는 다르므로 ontology-builder와 기준 합의 필요."
+    },
+    {
+      "canonical": "대",
+      "variants": [
+        "L",
+        "large",
+        "라지",
+        "大"
+      ],
+      "attribute_type": "사이즈",
+      "notes": "데이터 확인: '할라피뇨불고기 L', '보쌈(대)', '大라멘'."
+    },
+    {
+      "canonical": "특대",
+      "variants": [
+        "XL",
+        "V",
+        "venti",
+        "벤티"
+      ],
+      "attribute_type": "사이즈",
+      "notes": "데이터 확인: '매운족발(특대)', '족발앞다리(특대)'. 카페 업종은 R/L/V 3단 스케일을 쓴다 — '(R)카푸치노', '(R)딸기주스', '(L)아이스 카페모카', '(V)아이스 카페라떼' 확인. R=중, L=대, V=특대로 매핑했다."
+    },
+    {
+      "canonical": "특특대",
+      "variants": [
+        "XXL"
+      ],
+      "attribute_type": "사이즈",
+      "notes": "데이터 확인: '장우왕족발(특특대)' 1건. 족발 업종 전용 최대 사이즈."
+    },
+    {
+      "canonical": "개",
+      "variants": [
+        "p",
+        "pc",
+        "pcs",
+        "pce",
+        "ps",
+        "ea",
+        "피스",
+        "조각"
+      ],
+      "attribute_type": "수량",
+      "notes": "초밥/치킨 업종에서 표기 편차가 가장 큰 축. 데이터 확인: '모듬초밥(10p)', '참치초밥(10pcs)', '후토마끼(2ps)', '후토마키 5P', '떡 튀김 10ea', '닭다리(8조각+2조각)', '군만두 8p'. 'ps'는 pcs 오타로 판단. 오탐 주의: 'Organic Tea'의 'ea'는 단위가 아니므로 숫자가 앞에 붙은 경우(\\d+ea)만 수량으로 인정한다."
+    },
+    {
+      "canonical": "라떼",
+      "variants": [
+        "라테",
+        "라뗴",
+        "latte"
+      ],
+      "attribute_type": null,
+      "notes": "최빈 표기 라떼(143건)를 canonical로 채택. 표준 표기는 '라테'이나 데이터에 0건. '말차크림라뗴' 오타 1건 확인."
+    },
+    {
+      "canonical": "마끼아또",
+      "variants": [
+        "마끼야또",
+        "마키아토",
+        "마키아또",
+        "마끼아토",
+        "macchiato"
+      ],
+      "attribute_type": null,
+      "notes": "데이터 확인: '카라멜마끼아또'(4) vs '카라멜 마끼야또'(2) — 같은 메뉴가 표기만 다르게 분리될 대표 사례."
+    },
+    {
+      "canonical": "카라멜",
+      "variants": [
+        "캬라멜",
+        "캐러멜",
+        "caramel"
+      ],
+      "attribute_type": null,
+      "notes": "최빈 표기 카라멜(9건) 채택. 표준 표기 '캐러멜'은 데이터 0건."
+    },
+    {
+      "canonical": "아메리카노",
+      "variants": [
+        "americano",
+        "아메리까노"
+      ],
+      "attribute_type": null,
+      "notes": "50건. 카페 업종 최다 품목이므로 축약어 사전의 '아아/뜨아' 전개 결과와 반드시 일치해야 한다."
+    },
+    {
+      "canonical": "돈까스",
+      "variants": [
+        "돈가스",
+        "돈카츠",
+        "돈까쓰",
+        "돈카쓰",
+        "돈카스"
+      ],
+      "attribute_type": null,
+      "notes": "데이터 확인: 돈까스 49 / 돈가스 23 / 돈카츠 2 — 표기 3종 공존. '카츠' 항목보다 먼저(최장일치) 적용해야 이중 치환이 나지 않는다. [v1.2.0] match=substring — 토큰 완전일치만으로는 '치즈돈가스'·'생선가스'처럼 이름 안에 융합된 표기가 잡히지 않아 부분일치를 허용한다. 모든 substring 항목은 표면형 길이 내림차순으로 정렬한 단일 정규식 1패스로 치환하므로 '돈까스'가 '까스'보다 먼저 매칭되어 이중 치환(돈까스->돈카츠)이 발생하지 않는다.",
+      "match": "substring"
+    },
+    {
+      "canonical": "돈까스",
+      "variants": [
+        "까스",
+        "가스",
+        "카츠",
+        "katsu"
+      ],
+      "attribute_type": null,
+      "notes": "'까스' 단독은 돈까스를 뜻한다(사용자 결정) — '카레까스'와 '카레돈까스'가 같은 상품이다. 돼지가 아닌 커틀릿(생선/새우/멘치)은 아래에 별도 canonical로 등록해 보호한다.",
+      "match": "substring"
+    },
+    {
+      "canonical": "케이크",
+      "variants": [
+        "케익",
+        "케잌",
+        "cake"
+      ],
+      "attribute_type": null,
+      "notes": "케이크 21 / 케익 3."
+    },
+    {
+      "canonical": "소시지",
+      "variants": [
+        "소세지",
+        "쏘세지",
+        "sausage"
+      ],
+      "attribute_type": null,
+      "notes": "표준 표기 소시지를 canonical로 채택(데이터 2건). 실제 최빈은 '소세지'(5건, 예: '베페쏘 M (베이컨+페퍼로니+소세지)')."
+    },
+    {
+      "canonical": "후라이드",
+      "variants": [
+        "프라이드",
+        "fried",
+        "후라이드치킨"
+      ],
+      "attribute_type": null,
+      "notes": "치킨 업종 6건. 주의: '달걀후라이'의 '후라이'는 조리법이므로 이 항목과 별개 — '후라이드' 전체 토큰만 매칭."
+    },
+    {
+      "canonical": "오뎅",
+      "variants": [
+        "어묵",
+        "오댕"
+      ],
+      "attribute_type": null,
+      "notes": "최빈 표기 오뎅(14) 채택, 어묵 6건. 심각한 오탐 위험: '활어묵은지'/'활어묵은지초밥'은 '활어+묵은지'이지 어묵이 아니다 — 부분 문자열 치환 금지."
+    },
+    {
+      "canonical": "짜장",
+      "variants": [
+        "자장",
+        "짜짱"
+      ],
+      "attribute_type": null,
+      "notes": "짜장 45 / 자장 3('삼선자장면', '유니자장', '삼선쟁반자장'). 표준어는 자장이나 실사용 최빈인 짜장을 canonical로 둔다."
+    },
+    {
+      "canonical": "마끼",
+      "variants": [
+        "마키",
+        "maki"
+      ],
+      "attribute_type": null,
+      "notes": "마끼 12 / 마키 3. '후토마끼(5P)' vs '후토마키 5P' 동일 품목 확인."
+    },
+    {
+      "canonical": "리조또",
+      "variants": [
+        "리조토",
+        "리조뜨",
+        "risotto"
+      ],
+      "attribute_type": null,
+      "notes": "리조또 5 / 리조토 4 — 거의 반반으로 갈린 표기."
+    },
+    {
+      "canonical": "세트",
+      "variants": [
+        "셋트",
+        "set",
+        "셋"
+      ],
+      "attribute_type": null,
+      "notes": "세트 51 / 셋트 3('불족발 셋트(미니족)'). 세트 구성 자체는 온톨로지의 구성 속성 후보이므로 ontology-builder 확인 필요."
+    },
+    {
+      "canonical": "오므라이스",
+      "variants": [
+        "오무라이스",
+        "omurice"
+      ],
+      "attribute_type": null,
+      "notes": "오므라이스 13 / 오무라이스 1."
+    },
+    {
+      "canonical": "함박",
+      "variants": [
+        "함바그",
+        "햄버그",
+        "hamburg"
+      ],
+      "attribute_type": null,
+      "notes": "함박 7 / 함바그 3. '함박스테이크'='함바그 스테이크'='경양 함바그스테이크' 동일 품목."
+    },
+    {
+      "canonical": "계란",
+      "variants": [
+        "달걀",
+        "에그",
+        "egg"
+      ],
+      "attribute_type": null,
+      "notes": "계란 20 / 달걀 1. '에그앤바질/에그멜팅'의 에그도 동일어. 단 '에그마니 피자'는 브랜드 조어이므로 토큰 단위 매칭 시 영향 없음."
+    },
+    {
+      "canonical": "카레",
+      "variants": [
+        "커리",
+        "curry",
+        "카리"
+      ],
+      "attribute_type": null,
+      "notes": "카레 37 / 커리 3('빠삭커리네치킨', '치킨 가라아게 커리')."
+    },
+    {
+      "canonical": "녹차",
+      "variants": [
+        "그린티",
+        "green tea",
+        "greentea"
+      ],
+      "attribute_type": null,
+      "notes": "녹차 3 / 그린티 3. '그린티라떼'='녹차라떼' 동일 품목. 주의: '말차'(9건)는 matcha로 별개 품목이므로 병합하지 않았다."
+    },
+    {
+      "canonical": "까르보나라",
+      "variants": [
+        "까르보",
+        "카르보나라",
+        "카보나라",
+        "carbonara"
+      ],
+      "attribute_type": null,
+      "notes": "'정통까르보(Carbonara)' — 괄호 영문이 원어 표기인 대표 패턴. 병합 대상으로 판단."
+    },
+    {
+      "canonical": "봉골레",
+      "variants": [
+        "봉고레",
+        "vongole"
+      ],
+      "attribute_type": null,
+      "notes": "'바지락버진오일(Vongole)'과 '봉골레파스타'를 잇는 유일한 단서. 괄호 영문 병합 대상."
+    },
+    {
+      "canonical": "로제",
+      "variants": [
+        "rose",
+        "rosé"
+      ],
+      "attribute_type": null,
+      "notes": "'치킨로제(Chicken Rose)' 확인. 소스 유형이므로 ontology-builder의 속성 스키마 후보가 될 수 있다."
+    },
+    {
+      "canonical": "새우",
+      "variants": [
+        "쉬림프",
+        "shrimp"
+      ],
+      "attribute_type": null,
+      "notes": "'핫불고기쉬림프 L', '새우매콤크림(Shrimp cream)' 확인."
+    },
+    {
+      "canonical": "크림",
+      "variants": [
+        "cream"
+      ],
+      "attribute_type": null,
+      "notes": "67건. 괄호 영문 병합용(예: 'Shrimp cream')."
+    },
+    {
+      "canonical": "치킨",
+      "variants": [
+        "chicken"
+      ],
+      "attribute_type": null,
+      "notes": "괄호 영문 병합용(예: 'Chicken Rose')."
+    },
+    {
+      "canonical": "스무디",
+      "variants": [
+        "스무티",
+        "스무지",
+        "smoothie"
+      ],
+      "attribute_type": null,
+      "notes": "12건 모두 '스무디' 표기 — 변형은 아직 미관측이며 도메인 상식에 근거한 선제 등록. OOV 리포트에서 미출현이면 다음 이터레이션에 정리 검토."
+    },
+    {
+      "canonical": "모밀",
+      "variants": [
+        "메밀",
+        "소바",
+        "soba"
+      ],
+      "attribute_type": null,
+      "notes": "판단 보류 항목 — evaluator 확인 요청. 모밀 26 / 메밀 2 / 소바 15. '냉모밀소바'처럼 한 메뉴에 둘이 같이 쓰인 사례가 있고 '메밀전병'은 명백히 다른 품목이라, 이 항목을 그대로 적용하면 과병합 위험이 있다. 위험하면 variants에서 '메밀','소바'를 빼고 사용할 것."
+    },
+    {
+      "canonical": "모듬",
+      "variants": [
+        "모둠"
+      ],
+      "match": "substring",
+      "notes": "'모둠튀김'/'모듬튀김'처럼 표기가 갈린다. 이름 안에 융합돼 있어 substring 치환이 필요하다."
+    },
+    {
+      "canonical": "히레카츠",
+      "variants": [
+        "안심카츠",
+        "안심까스",
+        "히레까스",
+        "히레가스"
+      ],
+      "match": "substring",
+      "notes": "안심카츠(한국어)와 히레카츠(일본어)는 같은 부위·같은 메뉴다."
+    },
+    {
+      "canonical": "로스카츠",
+      "variants": [
+        "등심카츠",
+        "등심까스",
+        "로스까스"
+      ],
+      "match": "substring",
+      "notes": "등심카츠와 로스카츠 동의어."
+    },
+    {
+      "canonical": "생선카츠",
+      "variants": [
+        "생선까스",
+        "생선가스",
+        "생선돈까스"
+      ],
+      "match": "substring",
+      "notes": "생선 커틀릿 — 돈까스로 접히면 안 된다."
+    },
+    {
+      "canonical": "새우카츠",
+      "variants": [
+        "에비카츠",
+        "에비까스",
+        "새우까스"
+      ],
+      "match": "substring",
+      "notes": "새우 커틀릿."
+    },
+    {
+      "canonical": "멘치카츠",
+      "variants": [
+        "멘치까스",
+        "민치카츠"
+      ],
+      "match": "substring",
+      "notes": "다진고기 커틀릿."
+    },
+    {
+      "canonical": "치킨카츠",
+      "variants": [
+        "치킨까스",
+        "닭까스"
+      ],
+      "match": "substring",
+      "notes": "닭 커틀릿."
+    }
+  ]
+}

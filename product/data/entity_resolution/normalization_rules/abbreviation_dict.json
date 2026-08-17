@@ -1,0 +1,128 @@
+{
+  "version": "1.2.0",
+  "entries": [
+    {
+      "abbr": "아아",
+      "full": "아이스 아메리카노",
+      "confidence": "high"
+    },
+    {
+      "abbr": "뜨아",
+      "full": "핫 아메리카노",
+      "confidence": "high"
+    },
+    {
+      "abbr": "아바라",
+      "full": "아이스 바닐라 라떼",
+      "confidence": "high"
+    },
+    {
+      "abbr": "딸라",
+      "full": "딸기 라떼",
+      "confidence": "medium"
+    },
+    {
+      "abbr": "카푸",
+      "full": "카푸치노",
+      "confidence": "medium"
+    },
+    {
+      "abbr": "생맥",
+      "full": "생맥주",
+      "confidence": "high"
+    },
+    {
+      "abbr": "부찌",
+      "full": "부대찌개",
+      "confidence": "high"
+    },
+    {
+      "abbr": "김찌",
+      "full": "김치찌개",
+      "confidence": "medium"
+    },
+    {
+      "abbr": "된찌",
+      "full": "된장찌개",
+      "confidence": "medium"
+    },
+    {
+      "abbr": "순찌",
+      "full": "순두부찌개",
+      "confidence": "medium"
+    },
+    {
+      "abbr": "물냉",
+      "full": "물냉면",
+      "confidence": "high"
+    },
+    {
+      "abbr": "비냉",
+      "full": "비빔냉면",
+      "confidence": "high"
+    },
+    {
+      "abbr": "떡튀순",
+      "full": "떡볶이 튀김 순대",
+      "confidence": "medium"
+    },
+    {
+      "abbr": "& 내취향대로 반반 &",
+      "full": "반반치킨",
+      "confidence": "high",
+      "type": "store_alias",
+      "notes": "네네치킨 마케팅 표기. 이름에 '치킨'이 없어 문자열만으로는 품목을 알 수 없고, 업종 칩(치킨)이 있어야 판정 가능하다."
+    },
+    {
+      "abbr": "& 내취향대로 반반반 & (한마리반)",
+      "full": "반반치킨 (한마리반)",
+      "confidence": "high",
+      "type": "store_alias",
+      "notes": "위와 동일. '한마리반'은 수량 표기로 남긴다."
+    },
+    {
+      "abbr": "불족발(미니족)/족발 반반세트",
+      "full": "반반족발 (미니족)",
+      "confidence": "high",
+      "type": "store_alias",
+      "notes": "본가장충동왕족발. '/'는 선택지 구분이고 실제 상품은 반반족발이다."
+    },
+    {
+      "abbr": "직화구이바베큐미니족/족발 반반세트",
+      "full": "반반족발 (미니족)",
+      "confidence": "medium",
+      "type": "store_alias",
+      "notes": "위와 동일 매장. 직화구이바베큐라는 조리 표기가 붙어 있어 confidence를 낮춘다."
+    },
+    {
+      "abbr": "크리미언반+쇼킹핫반",
+      "full": "반반치킨",
+      "attributes": {
+        "맛": "크리미언+쇼킹핫"
+      },
+      "confidence": "high",
+      "type": "store_alias",
+      "notes": "네네치킨 반반 상품. 두 맛을 반씩 조합한 것이므로 상품은 반반치킨, 조합은 맛 속성."
+    },
+    {
+      "abbr": "매콤치즈스노윙반+스노윙치즈반",
+      "full": "반반치킨",
+      "attributes": {
+        "맛": "매콤치즈스노윙+스노윙치즈"
+      },
+      "confidence": "high",
+      "type": "store_alias"
+    },
+    {
+      "abbr": "스노윙치킨+양념치킨",
+      "full": "반반치킨",
+      "attributes": {
+        "맛": "스노윙+양념"
+      },
+      "confidence": "medium",
+      "type": "store_alias",
+      "notes": "'반반' 표기는 없으나 치킨 두 종을 조합한 형태라 동일 유형으로 본다."
+    }
+  ],
+  "notes": "type=store_alias는 매장 고유 마케팅 표기를 표준 품목명으로 바꾸는 별칭이다. 원문 전체 일치로만 동작하므로 다른 행에 영향을 주지 않지만, 매장마다 수작업 등록이 필요해 확장성이 없다 — 같은 유형이 반복되면 규칙화를 검토한다."
+}
